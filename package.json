@@ -3,6 +3,7 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
+  "description": "🚀 A modern, high-performance monorepo project designed for multiple runtime with hono. Node and cloudflare are supported!",
   "author": "i7eo",
   "license": "MIT",
   "keywords": [
