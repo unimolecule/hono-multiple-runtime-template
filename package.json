@@ -1,0 +1,64 @@
+{
+  "name": "@unimolecule/hono-multiple-runtime-template",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "author": "i7eo",
+  "license": "MIT",
+  "keywords": [
+    "hono",
+    "template",
+    "multiple runtime template",
+    "hono template"
+  ],
+  "scripts": {
+    "dev:prepare": "node --env-file=./.env.development --import tsx ./scripts/write-wrangler-file/index.ts",
+    "dev:node": "pnpm -F @unimolecule/hono-multiple-runtime-template-server node:dev",
+    "dev:cloudflare": "pnpm dev:prepare && pnpm -F @unimolecule/hono-multiple-runtime-template-server cf:dev",
+    "dev": "pnpm dev:node",
+    "deploy:prepare": "node --env-file=./.env.production --import tsx ./scripts/write-wrangler-file/index.ts",
+    "deploy:cloudflare": "pnpm deploy:prepare && pnpm -F @unimolecule/hono-multiple-runtime-template-server cf:deploy",
+    "build": "pnpm -F \"*\" build",
+    "test": "pnpm -F \"*\" test",
+    "format": "pnpm -F \"*\" format",
+    "lint": "pnpm -F \"*\" lint",
+    "clean": "run-s \"clean:**\"",
+    "clean:workspace": "pnpm -F \"*\" clean",
+    "clean:cache": "rimraf pnpm-lock.yaml && rimraf node_modules",
+    "commit": "czg",
+    "upgrade:pkgs": "pnpm update -r --interactive --latest"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:dx",
+    "@commitlint/config-conventional": "catalog:dx",
+    "@commitlint/types": "catalog:dx",
+    "@sxzz/eslint-config": "catalog:dx",
+    "@types/node": "catalog:",
+    "@unconfig/stylelint-config": "catalog:dx",
+    "@unconfig/ts-config": "catalog:dx",
+    "@unimolecule/hono-multiple-runtime-template-envs": "workspace:*",
+    "@unimolecule/utils": "catalog:",
+    "czg": "catalog:dx",
+    "eslint": "catalog:dx",
+    "lint-staged": "catalog:dx",
+    "npm-run-all2": "catalog:",
+    "prettier": "catalog:dx",
+    "prettier-plugin-tailwindcss": "catalog:dx",
+    "rimraf": "catalog:",
+    "simple-git-hooks": "catalog:dx",
+    "tsx": "catalog:dx",
+    "typescript": "catalog:",
+    "wrangler": "catalog:cloudflare"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "NODE_OPTIONS=\"--import tsx\" pnpm exec lint-staged --concurrent false",
+    "commit-msg": "NODE_OPTIONS=\"--import tsx\" pnpm exec commitlint --edit $1"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=11.0.0",
+      "onFail": "download"
+    }
+  }
+}

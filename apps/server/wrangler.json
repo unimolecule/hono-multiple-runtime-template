@@ -1,0 +1,22 @@
+{
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "env": {
+    "production": {
+      "name": "hono-multiple-runtime-template",
+      "main": "dist/isolate/cloudflare/index.js",
+      "d1_databases": [
+        {
+          "binding": "hono_multiple_runtime_template_d1",
+          "database_name": "hono-multiple-runtime-template-d1",
+          "database_id": "f5017257-0007-4aa9-8d95-a81be4b5f06b",
+          "migrations_dir": "drizzle.d1"
+        }
+      ]
+    }
+  }
+}

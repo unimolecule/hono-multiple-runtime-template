@@ -1,0 +1,11 @@
+{
+  "references": [
+    { "path": "./tsconfig.node.json" },
+
+    { "path": "./apps/server" },
+
+    { "path": "./packages/database" },
+    { "path": "./packages/envs" }
+  ],
+  "files": []
+}

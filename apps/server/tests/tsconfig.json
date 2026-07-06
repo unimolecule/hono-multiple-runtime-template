@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "rootDir": "..",
+    "types": ["node", "@cloudflare/workers-types"],
+    "noEmit": true
+  },
+  "include": [
+    "./**/*.ts",
+    "../internal/**/*",
+    "../package.json",
+    "../src/**/*.ts",
+    "../typings/**/*"
+  ]
+}
