@@ -3,6 +3,27 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
+  "exports": {
+    "./app-api-type": {
+      "types": "./src/app/bootstrap/app-api-type.ts",
+      "import": "./src/app/bootstrap/app-api-type.ts",
+      "require": "./src/app/bootstrap/app-api-type.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "exports": {
+      "./app-api-type": {
+        "types": "./dist/typings/app-api-type.d.mts",
+        "import": "./dist/typings/app-api-type.mjs",
+        "require": "./dist/typings/app-api-type.cjs"
+      },
+      "./package.json": "./package.json"
+    }
+  },
   "scripts": {
     "cf:type": "wrangler types ./typings/cloudflare-worker-configuration.d.ts",
     "cf:dev": "node --env-file=../../.env.development ./node_modules/wrangler/bin/wrangler.js dev --port \"$APP__SERVER_PORT\" --env development --env-file ../../.env.development",

@@ -6,6 +6,5 @@ import type { AppOpenAPI } from "./register-openapi";
  * Route aggregation only; concrete route behavior lives in modules.
  */
 export function registerRoutes(app: AppOpenAPI) {
-  registerHealthController(app);
-  registerReferenceController(app);
+  return registerHealthController(registerReferenceController(app));
 }

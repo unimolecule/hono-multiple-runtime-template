@@ -5,6 +5,7 @@ import { registerMiddleware } from "./register-middleware";
 import { registerRoutes } from "./register-routes";
 import type { RuntimeCapabilitiesCreator } from "@/shared/middlewares";
 import type { AppEnv } from "@/typings";
+import type { ReturnOf } from "@unimolecule/utils";
 
 /**
  * Central Hono app factory.
@@ -19,9 +20,13 @@ export function createApp(
   registerMiddleware(app, {
     createRuntimeCapabilities: options.createRuntimeCapabilities,
   });
-  registerRoutes(app);
-  onAppError(app);
-  onAppNotFound(app);
 
-  return app;
+  const appWithRoutes = registerRoutes(app);
+
+  onAppError(appWithRoutes);
+  onAppNotFound(appWithRoutes);
+
+  return appWithRoutes;
 }
+
+export type AppServerType = ReturnOf<typeof createApp>;
